@@ -104,7 +104,7 @@ header.hide{transform:translateY(-130%);}
 .btn:hover{color:#061022; border-color:transparent;}
 .btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent-2)); color:#061022; border-color:transparent; box-shadow:0 10px 30px -12px var(--accent);}
 .btn-primary::before{background:var(--text);}
-[data-theme="light"] .btn-primary,[data-theme="light"] .filters button[aria-pressed="true"],[data-theme="light"] .serv:hover .ico,[data-theme="light"] .cert .badge{color:#fff;}
+[data-theme="light"] .btn-primary,[data-theme="light"] .filters button[aria-pressed="true"],[data-theme="light"] .serv:hover .ico{color:#fff;}
 .btn-primary:hover{color:var(--bg); box-shadow:0 16px 40px -14px var(--accent-2);}
 
 /* ---------- hero ---------- */
@@ -284,7 +284,10 @@ section.block{position:relative; padding:120px 0; z-index:1;}
 /* ---------- certifications ---------- */
 .certgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
 .cert{display:flex; gap:16px; align-items:flex-start; padding:20px;}
-.cert .badge{flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; font:600 13px var(--font-mono); color:#061022; background:linear-gradient(135deg,var(--c1,var(--accent)),var(--c2,var(--accent-2))); transition:transform .5s var(--ease);}
+.cert .badge{flex:none; width:58px; height:58px; border-radius:14px; display:grid; place-items:center; background:#fff; border:1px solid var(--border-2); box-shadow:0 8px 22px -12px rgba(0,0,0,.6); transition:transform .5s var(--ease), box-shadow .5s;}
+.cert .badge img{width:34px; height:34px; object-fit:contain;}
+.cert .badge img.wide{width:44px;}
+.cert:hover .badge{box-shadow:0 12px 28px -10px var(--accent);}
 .cert:hover .badge{transform:rotate(-10deg) scale(1.08);}
 .cert:hover{transform:translateY(-4px);}
 .cert h3{font-size:15px; line-height:1.35; margin-bottom:6px;}
@@ -483,15 +486,15 @@ Cloud  System Administration</div>
 <div class="wrap">
 <div class="section-head reveal"><span class="num">05</span><span class="tag">Certifications</span><h2 class="scramble">Certifications</h2></div>
 <div class="certgrid">
-<div class="panel cert reveal" style="--d:0"><span class="badge" style="--c1:#f5a524;--c2:#ff7a45">AWS</span><div><h3>AWS Cloud Technical Essentials</h3><p>Amazon Web Services (AWS) · 2026</p></div></div>
-<div class="panel cert reveal" style="--d:1"><span class="badge" style="--c1:#5b8cff;--c2:#f5c542">UM</span><div><h3>Programming for Everybody (Getting Started with Python)</h3><p>University of Michigan · 2026</p></div></div>
-<div class="panel cert reveal" style="--d:2"><span class="badge" style="--c1:#22d3ee;--c2:#5b8cff">JK</span><div><h3>Diploma in Cloud Computing</h3><p>Jetking Infotrain Limited · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:3"><span class="badge" style="--c1:#5b8cff;--c2:#22d3ee">IBM</span><div><h3>SQL: A Practical Introduction for Querying Databases</h3><p>IBM · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:4"><span class="badge" style="--c1:#a78bfa;--c2:#5b8cff">LQ</span><div><h3>Oracle SQL Basics</h3><p>LearnQuest · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:5"><span class="badge" style="--c1:#5b8cff;--c2:#f5c542">UM</span><div><h3>Exploring C</h3><p>University of Michigan · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:6"><span class="badge" style="--c1:#5b8cff;--c2:#22d3ee">IBM</span><div><h3>Introduction to HTML, CSS, &amp; JavaScript</h3><p>IBM · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:7"><span class="badge" style="--c1:#34d399;--c2:#22d3ee">G</span><div><h3>Introduction to Git and GitHub</h3><p>Google · 2025</p></div></div>
-<div class="panel cert reveal" style="--d:8"><span class="badge" style="--c1:#5b8cff;--c2:#f5c542">UM</span><div><h3>Interactivity with JavaScript</h3><p>University of Michigan · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:0"><span class="badge"><img src="assets/logos/aws.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>AWS Cloud Technical Essentials</h3><p>Amazon Web Services (AWS) · 2026</p></div></div>
+<div class="panel cert reveal" style="--d:1"><span class="badge"><img src="assets/logos/python.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Programming for Everybody (Getting Started with Python)</h3><p>University of Michigan · 2026</p></div></div>
+<div class="panel cert reveal" style="--d:2"><span class="badge"><img src="assets/logos/cloud.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Diploma in Cloud Computing</h3><p>Jetking Infotrain Limited · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:3"><span class="badge"><img src="assets/logos/ibm.svg" alt="" class="wide" width="44" height="34" loading="lazy"></span><div><h3>SQL: A Practical Introduction for Querying Databases</h3><p>IBM · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:4"><span class="badge"><img src="assets/logos/database.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Oracle SQL Basics</h3><p>LearnQuest · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:5"><span class="badge"><img src="assets/logos/c.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Exploring C</h3><p>University of Michigan · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:6"><span class="badge"><img src="assets/logos/html5.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Introduction to HTML, CSS, &amp; JavaScript</h3><p>IBM · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:7"><span class="badge"><img src="assets/logos/git.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Introduction to Git and GitHub</h3><p>Google · 2025</p></div></div>
+<div class="panel cert reveal" style="--d:8"><span class="badge"><img src="assets/logos/javascript.svg" alt="" width="34" height="34" loading="lazy"></span><div><h3>Interactivity with JavaScript</h3><p>University of Michigan · 2025</p></div></div>
 </div>
 </div>
 </section>
