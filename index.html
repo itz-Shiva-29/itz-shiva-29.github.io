@@ -16,6 +16,9 @@
 })();
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/space-grotesk-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -103,7 +106,8 @@ header.hide{transform:translateY(-130%);}
 .navbar{display:flex; align-items:center; gap:18px; width:min(1180px,100%); justify-content:space-between; padding:10px 12px 10px 20px; border:1px solid var(--border); border-radius:999px; background:color-mix(in srgb,var(--bg-2) 72%,transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); box-shadow:0 10px 40px -20px rgba(0,0,0,.6);}
 .logo{font-family:var(--font-mono); font-size:14px; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:8px;}
 .logo b{color:var(--accent-2); font-weight:500;}
-.logo .blip{width:8px; height:8px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 12px var(--accent-2); animation:blip 2s ease-in-out infinite;}
+.logo .mark{width:28px; height:28px; border-radius:8px; margin-right:4px; transition:transform .5s var(--ease);}
+.logo:hover .mark{transform:rotate(-10deg) scale(1.08);}
 @keyframes blip{50%{opacity:.35;}}
 .navlinks{position:relative; display:flex; gap:2px; list-style:none;}
 .navlinks a{position:relative; z-index:1; display:block; padding:7px 12px; font-size:13.5px; color:var(--muted); text-decoration:none; border-radius:999px; transition:color .25s;}
@@ -386,7 +390,7 @@ footer{position:relative; border-top:1px solid var(--border); padding:60px 0 cal
 
 <header id="siteHeader">
 <nav class="navbar" aria-label="Main">
-<a class="logo" href="#home" aria-label="Shivshankar Gupta, back to top"><span class="blip"></span>~/<b>shivshankar</b></a>
+<a class="logo" href="#home" aria-label="Shivshankar Gupta, back to top"><img class="mark" src="assets/favicon.svg" alt="" width="28" height="28">~/<b>shivshankar</b></a>
 <ul class="navlinks" id="navlinks">
 <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li>
 <li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
