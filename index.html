@@ -9,6 +9,7 @@
 <meta property="og:description" content="Networking | System Administration | Cloud | Data Analytics">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itz-shiva-29.github.io/">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,10 +151,107 @@ footer{border-top:1px solid var(--border); padding:36px 0; padding-bottom:calc(3
 .socials{display:flex; flex-wrap:wrap; gap:8px 20px;}
 .socials a{color:var(--text); font-size:14px; text-underline-offset:3px;}
 #toTop{border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer;}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+/* ===== motion ===== */
+html{scroll-behavior:smooth;}
+#progress{position:fixed; top:0; left:0; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:1000;}
+
+/* hero backdrop */
+.hero{overflow:hidden;}
+.hero-bg{position:absolute; inset:0; pointer-events:none; z-index:0;}
+.hero-bg .gridlines{position:absolute; inset:-40px; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:44px 44px; opacity:.35; -webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 0%,transparent 70%); mask-image:radial-gradient(ellipse at 60% 40%,#000 0%,transparent 70%); animation:gridpan 24s linear infinite;}
+.orb{position:absolute; border-radius:50%; filter:blur(70px); opacity:.35;}
+.orb.a{width:380px; height:380px; background:var(--accent); top:-80px; right:8%; animation:float1 14s ease-in-out infinite;}
+.orb.b{width:300px; height:300px; background:var(--accent-2); bottom:-120px; left:4%; opacity:.22; animation:float2 18s ease-in-out infinite;}
+:root[data-theme="light"] .orb{opacity:.18;}
+.hero .wrap{position:relative; z-index:1;}
+@keyframes gridpan{to{transform:translate(44px,44px);}}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,50px) scale(1.12);}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(70px,-40px) scale(.9);}}
+
+/* hero entrance */
+.js .hero-in{opacity:0; transform:translateY(22px); animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i,0) * 110ms + 100ms);}
+@keyframes rise{to{opacity:1; transform:none;}}
+.hero h1 .grad{background:linear-gradient(90deg,var(--text) 0%,var(--accent) 45%,var(--accent-2) 70%,var(--text) 100%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 8s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{background-position:100% 0;}50%{background-position:0 0;}}
+.dot{position:relative;}
+.dot::after{content:''; position:absolute; inset:0; border-radius:50%; background:var(--accent-2); animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite;}
+@keyframes ping{75%,100%{transform:scale(2.6); opacity:0;}}
+.rotator{color:var(--accent); display:inline-block; transition:opacity .35s, transform .35s;}
+.rotator.out{opacity:0; transform:translateY(-8px);}
+
+/* terminal */
+.terminal{transition:transform .4s, box-shadow .4s; box-shadow:0 20px 60px -30px color-mix(in srgb,var(--accent) 60%,transparent);}
+.terminal-bar span:nth-child(1){background:#ff5f57;} .terminal-bar span:nth-child(2){background:#febc2e;} .terminal-bar span:nth-child(3){background:#28c840;}
+.caret{display:inline-block; width:8px; height:1.05em; background:currentColor; vertical-align:-2px; margin-left:2px; animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* buttons */
+.btn{position:relative; overflow:hidden; transition:transform .2s, background .2s, border-color .2s, box-shadow .2s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary:hover{box-shadow:0 10px 24px -10px var(--accent);}
+.btn-primary::after{content:''; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent); transform:skewX(-20deg); transition:left .6s;}
+.btn-primary:hover::after{left:130%;}
+
+/* nav */
+.navlinks a::after{content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .3s;}
+.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1);}
+.navlinks a{transition:color .2s;}
+#themeBtn svg{transition:transform .5s;}
+:root[data-theme="light"] #themeBtn svg{transform:rotate(180deg);}
+
+/* scroll reveal */
+.js .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--d,0) * 80ms);}
+.js .reveal.in{opacity:1; transform:none;}
+.section-head .tag{overflow:hidden;}
+.section-head h2{position:relative; display:inline-block;}
+.section-head h2::after{content:''; position:absolute; left:0; bottom:-8px; height:2px; width:48px; background:var(--accent-2); transform:scaleX(0); transform-origin:left; transition:transform .8s .3s cubic-bezier(.2,.7,.2,1);}
+.section-head.in h2::after, html:not(.js) .section-head h2::after{transform:scaleX(1);}
+
+/* interactive cards: lift + cursor spotlight */
+.card,.serv,.cert,.factcard,.skillchip{position:relative; transition:transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;}
+.card::before,.serv::before,.skillchip::before{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb,var(--accent) 16%,transparent), transparent 70%);}
+.card:hover::before,.serv:hover::before,.skillchip:hover::before{opacity:1;}
+.card:hover,.serv:hover,.cert:hover,.factcard:hover,.skillchip:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border)); box-shadow:0 14px 34px -18px color-mix(in srgb,var(--accent) 70%,transparent);}
+.serv:hover,.cert:hover,.skillchip:hover{transform:translateY(-4px);}
+.factcard:hover{transform:translateX(6px);}
+.card{transform-style:preserve-3d;}
+.tags span{transition:color .2s, border-color .2s;}
+.card:hover .tags span{border-color:color-mix(in srgb,var(--accent) 40%,var(--border)); color:var(--text);}
+.card-links a{transition:color .2s;}
+
+/* skills */
+.tab{transition:background .25s, color .25s, border-color .25s, transform .2s;}
+.tab:hover{transform:translateY(-2px); border-color:var(--accent);}
+.skillpanel.active .skillchip{animation:pop .45s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--k,0) * 35ms);}
+@keyframes pop{from{opacity:0; transform:translateY(14px) scale(.96);}to{opacity:1; transform:none;}}
+
+/* timeline draw */
+.timeline{border-left:none;}
+.timeline::before{content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:var(--border);}
+.timeline::after{content:''; position:absolute; left:0; top:0; bottom:0; width:2px; margin-left:-.5px; background:linear-gradient(var(--accent),var(--accent-2)); transform:scaleY(0); transform-origin:top; transition:transform 1.4s cubic-bezier(.2,.7,.2,1);}
+.timeline.in::after, html:not(.js) .timeline::after{transform:scaleY(1);}
+.tl-item::before{animation:pulse 2.4s ease-out infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent);}100%{box-shadow:0 0 0 12px transparent;}}
+
+/* misc */
+.contact-list li{transition:padding-left .25s;}
+.contact-list li:hover{padding-left:8px;}
+#toTop{transition:transform .2s, border-color .2s;}
+#toTop:hover{transform:translateY(-3px); border-color:var(--accent);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none !important; transition:none !important;}
+  .js .reveal,.js .hero-in{opacity:1; transform:none;}
+  .timeline::after,.section-head h2::after{transform:none;}
+  #progress{display:none;}
+}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <header>
 <nav>
 <a class="logo" href="#home" aria-label="Shivshankar Gupta, back to top" style="text-decoration:none">~/shivshankar</a>
@@ -174,21 +272,22 @@ footer{border-top:1px solid var(--border); padding:36px 0; padding-bottom:calc(3
 </header>
 
 <section class="hero" id="home">
+<div class="hero-bg" aria-hidden="true"><div class="gridlines"></div><div class="orb a"></div><div class="orb b"></div></div>
 <div class="wrap hero-grid">
 <div>
-<div class="eyebrow"><span class="dot"></span>Available for opportunities · Ahmedabad, India</div>
-<h1>Shivshankar Gupta</h1>
-<p class="role">IT Infrastructure &amp; Cloud Enthusiast | Networking | System Administration | Technical Trainer</p>
-<p class="lead">I work at the intersection of networking, system administration, and cloud technologies, with hands-on experience in technical training and IT support. My goal is to grow toward a career in infrastructure engineering, cloud operations, and network support while building practical, industry-relevant skills.</p>
-<div class="hero-ctas">
+<div class="eyebrow hero-in" style="--i:0"><span class="dot"></span>Available for opportunities · Ahmedabad, India</div>
+<h1 class="hero-in" style="--i:1"><span class="grad">Shivshankar Gupta</span></h1>
+<p class="role hero-in" style="--i:2">IT Infrastructure &amp; Cloud Enthusiast | <span class="rotator" id="rotator" aria-hidden="true">Networking</span><span class="sr-only">Networking | System Administration | Cloud | Technical Trainer</span></p>
+<p class="lead hero-in" style="--i:3">I work at the intersection of networking, system administration, and cloud technologies, with hands-on experience in technical training and IT support. My goal is to grow toward a career in infrastructure engineering, cloud operations, and network support while building practical, industry-relevant skills.</p>
+<div class="hero-ctas hero-in" style="--i:4">
 <a href="#projects" class="btn btn-primary">View My Work</a>
 <a href="assets/Shivshankar_Gupta_Resume.docx" class="btn btn-ghost" download>Download Resume (.docx)</a>
 <a href="#contact" class="btn btn-ghost">Let's Connect</a>
 </div>
 </div>
-<div class="terminal" aria-hidden="true">
+<div class="terminal hero-in" style="--i:3" id="terminal" aria-hidden="true">
 <div class="terminal-bar"><span></span><span></span><span></span></div>
-<div class="terminal-body">
+<div class="terminal-body" id="termBody">
 <div>$ whoami</div><div class="muted">shivshankar-gupta</div>
 <div>$ role</div><div class="muted">Jr. Technical Trainer, Jetking Infotrain Ltd.</div>
 <div>$ focus</div><div class="muted">IT Infrastructure
@@ -210,7 +309,7 @@ System Administration</div>
 <p>My work involves network troubleshooting, Linux (RHEL) administration, AWS fundamentals, and data-driven reporting using tools like Power BI. I am also pursuing an Integrated Master in Computer Application, with a strong focus on building a career in infrastructure engineering, system administration, network support, and cloud technologies.</p>
 </div>
 <div>
-<div class="factcard"><div class="k">EXPERIENCE</div><div class="v">1.3+ years in IT</div></div>
+<div class="factcard"><div class="k">EXPERIENCE</div><div class="v"><span class="count" data-to="1.3">1.3</span>+ years in IT</div></div>
 <div class="factcard"><div class="k">CURRENT ROLE</div><div class="v">Jr. Technical Trainer, Jetking Infotrain Ltd.</div></div>
 <div class="factcard"><div class="k">LOCATION</div><div class="v">Ahmedabad, India</div></div>
 <div class="factcard"><div class="k">FOCUS AREA</div><div class="v">Infrastructure · SysAdmin · Network · Cloud</div></div>
@@ -420,7 +519,7 @@ Object.keys(skills).forEach((k,i)=>{
   panel.className='skillpanel'+(i===0?' active':'');
   panel.id='panel-'+k;
   panel.setAttribute('role','tabpanel');
-  panel.innerHTML=skills[k].map(([n,d])=>`<div class="skillchip"><div class="name">${n}</div><div class="desc">${d}</div></div>`).join('');
+  panel.innerHTML=skills[k].map(([n,d],j)=>`<div class="skillchip" style="--k:${j}"><div class="name">${n}</div><div class="desc">${d}</div></div>`).join('');
   panelsHost.appendChild(panel);
 });
 document.querySelectorAll('.tab').forEach(tab=>{
@@ -430,6 +529,76 @@ document.querySelectorAll('.tab').forEach(tab=>{
     document.querySelectorAll('.skillpanel').forEach(p=>p.classList.remove('active'));
     document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
   });
+});
+// ===== motion =====
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// scroll progress
+const bar=document.getElementById('progress');
+function onScroll(){const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// scroll reveal with stagger
+const revealSel='.section-head, .about-grid p, .factcard, .tabs, .tl-item, .card, .cert, .serv, .contact-grid > div, .contact-list li';
+document.querySelectorAll(revealSel).forEach(el=>{
+  el.classList.add('reveal');
+  const sibs=[...el.parentElement.children].filter(c=>c.matches(revealSel));
+  el.style.setProperty('--d',Math.min(sibs.indexOf(el),8));
+});
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); revObs.unobserve(e.target);}}),{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal, .timeline').forEach(el=>revObs.observe(el));
+
+// cursor spotlight + tilt
+document.querySelectorAll('.card,.serv,.skillchip').forEach(bindSpot);
+function bindSpot(el){
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    el.style.setProperty('--mx',x+'px'); el.style.setProperty('--my',y+'px');
+    if(!reduce && el.classList.contains('card')){
+      const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+      el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    }
+  });
+  el.addEventListener('pointerleave',()=>{ if(el.classList.contains('card')) el.style.transform=''; });
+}
+
+// rotating role words
+const words=['Networking','System Administration','Cloud (AWS)','Linux / RHEL','Technical Trainer'];
+const rot=document.getElementById('rotator');
+if(!reduce){let wi=0; setInterval(()=>{rot.classList.add('out'); setTimeout(()=>{wi=(wi+1)%words.length; rot.textContent=words[wi]; rot.classList.remove('out');},350);},2400);}
+
+// typing terminal
+const term=document.getElementById('termBody');
+if(!reduce){
+  const lines=[...term.children].map(n=>({cmd:!n.classList.contains('muted'), text:n.textContent}));
+  term.innerHTML='';
+  const caret=document.createElement('span'); caret.className='caret';
+  let li=0;
+  function nextLine(){
+    if(li>=lines.length){ term.lastElementChild.appendChild(caret); return; }
+    const L=lines[li++]; const div=document.createElement('div');
+    if(!L.cmd) div.className='muted';
+    term.appendChild(div); div.appendChild(caret);
+    if(L.cmd){ let c=0; (function t(){ caret.before(L.text[c++]||''); if(c<L.text.length) setTimeout(t,45+Math.random()*50); else setTimeout(nextLine,280);} )(); }
+    else { caret.before(L.text); setTimeout(nextLine,320); }
+  }
+  setTimeout(nextLine,900);
+  // gentle parallax tilt following pointer
+  const termBox=document.getElementById('terminal');
+  document.querySelector('.hero').addEventListener('pointermove',e=>{
+    const x=e.clientX/window.innerWidth-.5, y=e.clientY/window.innerHeight-.5;
+    termBox.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+  });
+}
+
+// count-up
+document.querySelectorAll('.count').forEach(el=>{
+  if(reduce) return;
+  const to=parseFloat(el.dataset.to), dec=(el.dataset.to.split('.')[1]||'').length;
+  el.textContent=(0).toFixed(dec);
+  const o=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; o.disconnect();
+    const t0=performance.now(); (function step(t){ const p=Math.min((t-t0)/1200,1), v=to*(1-Math.pow(1-p,3)); el.textContent=v.toFixed(dec); if(p<1) requestAnimationFrame(step);})(t0);
+  }); o.observe(el);
 });
 </script>
 </body>
