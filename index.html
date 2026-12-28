@@ -245,7 +245,13 @@ section.block{position:relative; padding:120px 0; z-index:1;}
 .step li::before{content:'→'; position:absolute; left:0; color:var(--accent-2); font-family:var(--font-mono);}
 
 /* ---------- projects ---------- */
-.projgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px;}
+.projgrid{display:grid; grid-template-columns:1fr; gap:22px;}
+@media (min-width:900px){
+  .proj .inner{display:grid; grid-template-columns:1fr 1.1fr; padding:0;}
+  .proj .preview{height:auto; min-height:340px; border-bottom:0; border-right:1px solid var(--border);}
+  .proj .dash{top:70px; bottom:-10px; height:auto;}
+  .proj .body{padding:40px 40px 36px; align-self:center;}
+}
 .proj{border:0; background:none; padding:1px; border-radius:22px; transform-style:preserve-3d;}
 .proj::before{content:''; position:absolute; inset:0; border-radius:inherit; background:conic-gradient(from var(--ang),var(--border) 0 60%,var(--accent) 75%,var(--accent-2) 85%,var(--border) 100%); animation:spin 6s linear infinite;}
 .proj:hover{box-shadow:0 30px 70px -30px var(--accent);}
@@ -272,16 +278,7 @@ section.block{position:relative; padding:120px 0; z-index:1;}
 .dash .bars{display:flex; align-items:flex-end; gap:8px; border-left:1px solid var(--border); border-bottom:1px solid var(--border); padding:0 6px;}
 .dash .bars i{flex:1; border-radius:4px 4px 0 0; background:linear-gradient(var(--accent-2),var(--accent)); height:var(--h); transform-origin:bottom; animation:grow 2.8s var(--ease) infinite alternate; animation-delay:calc(var(--j) * 160ms);}
 @keyframes grow{from{transform:scaleY(.25);}to{transform:scaleY(1);}}
-/* phone preview */
-.phone{position:absolute; left:50%; bottom:-40px; width:130px; height:200px; margin-left:-65px; border:2px solid var(--border-2); border-radius:22px; background:var(--surface); padding:22px 12px; display:grid; gap:8px; align-content:start; transition:transform .6s var(--ease);}
-.proj:hover .phone{transform:translateY(-14px) rotate(-4deg);}
-.phone::before{content:''; position:absolute; top:8px; left:50%; width:34px; height:5px; margin-left:-17px; border-radius:3px; background:var(--border-2);}
-.phone .row{display:flex; align-items:center; gap:6px; padding:6px; border-radius:8px; background:var(--surface-2); animation:slot 3s ease-in-out infinite; animation-delay:calc(var(--j) * .4s);}
-.phone .row b{width:16px; height:16px; border-radius:50%; background:var(--accent-3); flex:none;}
-.phone .row i{height:6px; flex:1; border-radius:3px; background:var(--border-2);}
-@keyframes slot{0%,100%{background:var(--surface-2);}40%{background:color-mix(in srgb,var(--accent) 30%,var(--surface-2));}}
 .float-ui{position:absolute; right:24px; top:44px; padding:6px 10px; border-radius:8px; font:11px var(--font-mono); background:var(--surface); border:1px solid var(--border-2); color:var(--accent-2); animation:bob 3.4s ease-in-out infinite;}
-.float-ui.b{left:24px; right:auto; top:96px; color:var(--accent-3); animation-delay:-1.5s;}
 @keyframes bob{50%{transform:translateY(-8px);}}
 
 /* ---------- certifications ---------- */
@@ -467,7 +464,7 @@ Cloud  System Administration</div>
 <div class="section-head reveal"><span class="num">04</span><span class="tag">Projects</span><h2 class="scramble">Selected work</h2></div>
 <div class="projgrid">
 <article class="panel proj tilt reveal zoom" style="--d:0"><div class="inner">
-<div class="preview" aria-hidden="true"><span class="idx">01</span>
+<div class="preview" aria-hidden="true">
 <span class="float-ui">payroll.run() ✓</span>
 <div class="dash"><div class="side"><i></i><i></i><i></i><i></i></div><div class="bars"><i style="--h:55%;--j:0"></i><i style="--h:80%;--j:1"></i><i style="--h:40%;--j:2"></i><i style="--h:95%;--j:3"></i><i style="--h:65%;--j:4"></i><i style="--h:75%;--j:5"></i></div></div>
 </div>
@@ -476,18 +473,6 @@ Cloud  System Administration</div>
 <p>A PHP and MySQL web app for employee records, attendance, leave and payroll, with separate workspaces for administrators, HR and employees. Includes PF and professional-tax payslips, CSV reports, an activity log and sign-in protection. Designed from use case and class diagrams through to a working application.</p>
 <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Role-based access</span><span>Payroll</span><span>UML</span></div>
 <div class="card-links"><a href="https://itz-shiva-29.github.io/employment-management-system/" target="_blank" rel="noopener">Project page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="https://github.com/itz-Shiva-29/employment-management-system" target="_blank" rel="noopener">Source code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</div>
-</div></article>
-<article class="panel proj tilt reveal zoom" style="--d:1"><div class="inner">
-<div class="preview" aria-hidden="true"><span class="idx">02</span>
-<span class="float-ui">10:30 AM · booked</span><span class="float-ui b">Dr. available</span>
-<div class="phone"><div class="row" style="--j:0"><b></b><i></i></div><div class="row" style="--j:1"><b></b><i></i></div><div class="row" style="--j:2"><b></b><i></i></div><div class="row" style="--j:3"><b></b><i></i></div></div>
-</div>
-<div class="body">
-<div class="cat">UI/UX DESIGN</div><h3>Hospital / Doctor Appointment App</h3>
-<p>A UI/UX case study for a doctor appointment booking flow, designed end-to-end in Figma with a focus on usability.</p>
-<div class="tags"><span>Figma</span><span>UI/UX</span></div>
-<div class="card-links"><a href="#contact">Ask me about this project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 </div></article>
 </div>
